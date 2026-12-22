@@ -72,6 +72,8 @@ USB メモリなどで持ち運ぶときは、`sak2.exe` の隣に `portable` �
 置き場をフォルダにした場合は ssh も起こさず、そのフォルダのファイルを読み書きするだけです（運ぶのは、そのフォルダを同期・共有している仕組みです）。
 本体そのものに通信の部品は入っていません（`ssh.exe` の標準出力を読むだけです）。
 
+アドオン「印刷」で html のファイルを開いたときは、ブラウザと同じく、ページに書かれた外の画像などを読みに行きます（印刷の窓 `sak2print.exe` が行い、本体は通信しません）。
+
 ---
 
 ## 別の PC を見る（遠隔の写し・見るだけ）
@@ -165,8 +167,9 @@ USB メモリなどで持ち運ぶときは、`sak2.exe` の隣に `portable` �
 
 | アドオン | できること |
 |---|---|
-| PDF作成（`ppt2pdf`） | PowerPoint のファイル（.ppt .pptx .pptm .pps .ppsx .ppsm .pot .potx .potm）を、右クリックの「PDF作成 via PPT」「PDF作成 via Libre」で同じフォルダに PDF にします。PowerPoint か LibreOffice が要ります（どちらがあるかは「再走査」で決まった場所だけ見て決めます。LibreOffice が見つからないときは soffice.exe を指定できます）。同じ名前の PDF があれば上書きせず「(2)」を付けます |
+| PDF作成（`ppt2pdf`） | PowerPoint（.ppt .pptx .pptm .pps .ppsx .ppsm .pot .potx .potm）と Word（.doc .docx .docm .dot .dotx .dotm .rtf）のファイルを、右クリックの「PDF作成 via PPT」「PDF作成 via Word」「PDF作成 via Libre」で同じフォルダに PDF にします。PowerPoint・Word か LibreOffice が要ります（どちらがあるかは「再走査」で決まった場所だけ見て決めます。LibreOffice が見つからないときは soffice.exe を指定できます）。同じ名前の PDF があれば上書きせず「(2)」を付けます |
 | JPG作成（`pdf2jpg`） | PDF を、右クリックの「JPG作成」で同じフォルダに JPG にします。1ページを1枚にします（1ページなら `<名前>.jpg`、2ページ以上なら `<名前>_01.jpg`…）。Windows に入っている部品を使うので、ほかのソフトは要りません。同じ名前の JPG があれば上書きせず「(2)」を付けます。パスワード付きの PDF はできません |
+| 印刷（`print`） | 選んだファイルを **Ctrl+P**（か右クリックの「印刷…」）で、プレビューを見ながら印刷します。選べるのは、プリンター・白黒／カラー・1枚に入れるページの数（1・2・4・6・8・9・16）・両面（長辺／短辺で折り返す）・ページの範囲（`1-3, 5, 8-`）・向き・部数です。刷れるのは txt・log・md・html・PDF・画像（jpg png bmp gif tif webp）・Word・PowerPoint です。Word・PowerPoint は、その Office か LibreOffice が要ります。txt・md・html は Microsoft Edge WebView2（Windows 11 には入っています）を使います。html はブラウザで開いたときと同じに扱うので、ページの中のスクリプトが動き、外の画像も読みに行きます（txt・md は外を読みに行きません）。Ctrl+P は、アドオンを初めて入にしたとき、ほかで使っていなければ付きます |
 | スキン：和紙（`skin-washi`） | 生成りの地に墨色の文字、選択は弁柄色の明るい配色です。プログラムは入っていません（色の指定だけ） |
 
 ---
@@ -205,15 +208,16 @@ USB メモリなどで持ち運ぶときは、`sak2.exe` の隣に `portable` �
 | `sak2remote.exe` | 「別の PC を見る」の送り手（見られる Windows の PC に置く。使わなければ要りません） |
 | `sak2remote.py` | 同じ・Linux 用 |
 | `sak2更新.bat` | 新しい版のダウンロードと入れ替え |
-| `addons\ppt2pdf\` | アドオン「PDF作成」（下の「アドオン」。使わなければ要りません） |
-| `addons\pdf2jpg\` | アドオン「JPG作成」（下の「アドオン」。使わなければ要りません） |
-| `addons\skin-washi\` | スキン「和紙」（下の「アドオン」。使わなければ要りません） |
+| `addons\ppt2pdf\` | アドオン「PDF作成」（上の「アドオン」。使わなければ要りません） |
+| `addons\pdf2jpg\` | アドオン「JPG作成」（上の「アドオン」。使わなければ要りません） |
+| `addons\print\` | アドオン「印刷」（上の「アドオン」。使わなければ要りません）。中の `sak2print.exe` が印刷の窓、`WebView2Loader.dll` は Microsoft の部品です |
+| `addons\skin-washi\` | スキン「和紙」（上の「アドオン」。使わなければ要りません） |
 | `LICENSE` | 使用許諾条件 |
 | `README.txt` | この説明（の抜粋） |
 
 使用しているライブラリの権利表示は
 [`THIRD_PARTY_LICENSES.txt`](https://github.com/kiosq911/sak2/blob/main/docs/THIRD_PARTY_LICENSES.txt)
-にあります（315件・3,331行あるため ZIP には入れていません）。
+にあります（長いので ZIP には入れていません）。
 
 ---
 
